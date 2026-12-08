@@ -1,6 +1,9 @@
 import { Component, signal } from '@angular/core';
+import { RouterLink, RouterLinkActive } from '@angular/router';
+import { RippleDirective } from '@shared/ripple';
+
 @Component({
-  imports: [],
+  imports: [RouterLink, RouterLinkActive, RippleDirective],
   selector: 'app-sidebar',
   styleUrl: './sidebar.css',
   templateUrl: './sidebar.html',

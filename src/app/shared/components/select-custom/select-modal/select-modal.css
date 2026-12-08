@@ -55,9 +55,6 @@
   padding: 4px;
   border-bottom: 1px solid #00ff66;
   border-top: 1px solid #00ff66;
-  & > input {
-    height: 13px;
-  }
   & * {
     cursor: pointer;
   }
