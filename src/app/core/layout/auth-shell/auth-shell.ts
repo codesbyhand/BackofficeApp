@@ -1,10 +1,10 @@
 import { Component } from '@angular/core';
-import { Login } from '@features/login/login';
+import { RouterOutlet } from '@angular/router';
 
 @Component({
-  imports: [Login],
+  imports: [RouterOutlet],
   selector: 'app-auth-shell',
   styleUrl: './auth-shell.css',
-  template: `<app-login />`,
+  template: `<router-outlet /> `,
 })
 export class AuthShell {}
