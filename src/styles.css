@@ -106,16 +106,6 @@ tfoot > tr {
 tbody > tr:nth-child(even) {
   background-color: #002304;
 }
-.crt-backdrop {
-  background: rgba(0, 12, 0, 0.75);
-}
-
-/* The box itself: border, glow, max height */
-.crt-select-pane {
-  border: 1px solid #00ff66;
-  box-shadow: 0 0 16px rgba(0, 255, 102, 0.35);
-  max-height: 80vh;
-}
 select {
   appearance: none;
   font: inherit;
