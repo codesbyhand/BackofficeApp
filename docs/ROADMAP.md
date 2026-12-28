@@ -38,6 +38,7 @@ The product is an **infrastructure / ops console**: services, deployments, live 
 5. **You never merge unreviewed.** I review with [Conventional Comments](https://conventionalcomments.org) labels: `blocking:`, `issue:`, `suggestion:`, `question:`, `nit:`, `praise:`.
    - These block a merge: bugs, code you can't explain, an accessibility-floor violation, and checkpoint answers graded **misconception**.
    - Answers graded **partial** don't block. You merge and move on, and I bring the gap back as a question in a later ticket.
+   - Everything else is a non-blocking comment. I raise it once; if you skip it, it carries forward instead of holding the merge.
 6. **Hint ladder.** Before any hint, you tell me what you tried and what you think is happening. The levels are:
    1. I ask a question back.
    2. I give you the concept or keyword to look up.
@@ -55,16 +56,17 @@ The product is an **infrastructure / ops console**: services, deployments, live 
 12. **AI autocomplete is off in this repo.**
 13. **Experiments never go on `master`.** Scratch work belongs outside the repo or on the `playground` branch.
 
-## Definition of Done (applies to every ticket)
+## Review standards (applies to every PR)
 
-- [ ] The acceptance criteria are met, and you can explain every line.
-- [ ] Tests cover the new behavior and pass. *(from T1.2)*
-- [ ] Lint and CI are green. *(from T1.3)*
-- [ ] Accessibility floor: keyboard-operable, visible focus, semantic HTML, `prefers-reduced-motion` respected.
-- [ ] No hardcoded colors or z-index values outside the tokens. *(from T1.4)*
-- [ ] Every user-facing string is translatable. *(from T2.6)*
-- [ ] No `any` without a comment explaining why.
-- [ ] The PR description is filled in.
+I check these in review; you don't tick anything. From T1.3 on, CI checks the ones it can.
+
+- The acceptance criteria are met, and you can explain every line.
+- Tests cover the new behavior and pass. *(from T1.2)*
+- Lint and CI are green. *(from T1.3)*
+- Accessibility floor: keyboard-operable, visible focus, semantic HTML, `prefers-reduced-motion` respected.
+- No hardcoded colors or z-index values outside the tokens. *(from T1.4)*
+- Every user-facing string is translatable. *(from T2.6)*
+- No `any` without a comment explaining why.
 
 ---
 
@@ -545,7 +547,7 @@ Research the trade-offs: autofill, passing attributes through, and how the ARIA 
 **Size:** 3 sessions
 
 ### T2.6 — i18n: English + Slovenian
-**Why now:** adding i18n to an app with hundreds of hardcoded strings is miserable. From this ticket on, the Definition of Done requires every string to be translatable.
+**Why now:** adding i18n to an app with hundreds of hardcoded strings is miserable. From this ticket on, review checks that every user-facing string is translatable.
 
 **Build**
 - Write an ADR comparing Angular's **built-in compile-time i18n** with a **runtime** library. Find out what "compile-time" means for switching language without a reload, for builds, and for deployment.
@@ -749,7 +751,6 @@ Today: <ticket id> <what you'll attempt>. Blocker: <none / what's stuck + what y
 ## How to test
 ## Decisions      (delete if none)
 ## Checkpoint answers
-## Definition of Done
 ```
 
 **ADR:** Title · Status (proposed / accepted / superseded by …) · Context · Decision · Consequences · Alternatives considered
@@ -770,3 +771,4 @@ Today: <ticket id> <what you'll attempt>. Blocker: <none / what's stuck + what y
 
 - **2026-10-21:** created.
 - **2026-12-25:** restructured around writing Angular code. Process and theory tickets were cut or folded into feature tickets. The design-system phase was trimmed: typography, motion and CRT effects moved to an optional Phase 10. Partial checkpoint answers no longer block a merge. Issues are now lightweight (title + link).
+- **2026-12-28:** dropped the Definition of Done checklist from PRs. The same standards are now checked in review, and CI takes over the ones it can from T1.3. Only the agreed blocking list holds a merge.
