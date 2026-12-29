@@ -2,6 +2,7 @@
   <button
     (click)="isOpen.update((b) => !b)"
     aria-label="Toggle sidebar"
+    [aria-expanded]="isOpen()"
     class="cursor-pointer absolute flex top-0 right-0 hover:drop-shadow-[0_0_6px_#38f58f]"
   >
     <i
